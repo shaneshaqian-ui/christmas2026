@@ -503,3 +503,37 @@ footer {
         animation: none;
     }
 }
+
+/* Preview image size hotfix */
+
+.preview-keepers {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.preview-keepers img {
+    display: block;
+    width: 100px !important;
+    max-width: 100px !important;
+    height: 120px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+
+    .preview-keepers img {
+        width: 65px !important;
+        max-width: 65px !important;
+        height: 80px !important;
+    }
+
+    .preview-notice {
+        box-sizing: border-box;
+        margin: 15px 10px;
+        padding: 18px 12px;
+    }
+}
