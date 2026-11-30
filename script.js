@@ -108,6 +108,7 @@ function renderCalendar() {
 // Menu interactions
 // ==========================================
 
+
 document.querySelectorAll(".menu-card").forEach(button => {
 
     button.addEventListener("click", () => {
@@ -122,6 +123,10 @@ document.querySelectorAll(".menu-card").forEach(button => {
                 behavior: "smooth"
             });
 
+        } else if (page === "collection") {
+
+            window.location.href = "collection.html";
+
         } else {
 
             alert("熊熊和 Benny 正在准备中，敬请期待！");
@@ -132,6 +137,7 @@ document.querySelectorAll(".menu-card").forEach(button => {
 
 });
 
+
 // ==========================================
 // Initialise
 // ==========================================
@@ -141,3 +147,17 @@ renderCalendar();
 
 setInterval(updateCountdown, 1000);
 setInterval(renderCalendar, 1000);
+
+const gachaEntry = document.querySelector(
+    '[data-page="gacha"]'
+);
+
+if (gachaEntry) {
+    const newEntry = gachaEntry.cloneNode(true);
+
+    gachaEntry.replaceWith(newEntry);
+
+    newEntry.addEventListener("click", () => {
+        window.location.href = "gacha.html";
+    });
+}

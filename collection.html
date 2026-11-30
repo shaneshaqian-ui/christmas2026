@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>我的圣诞收藏册</title>
+
+    <link rel="stylesheet" href="collection.css">
+
+    <script src="music.js" defer></script>
+    <script src="collection.js" defer></script>
+</head>
+
+<body>
+
+    <nav class="top-nav">
+
+        <a href="index.html">← 返回首页</a>
+
+        <button id="music-toggle">
+            ♫ 音乐：关闭
+        </button>
+
+    </nav>
+
+    <main class="collection-book">
+
+        <header class="book-header">
+
+            <div class="edition">
+                CHRISTMAS COLLECTION · 2026
+            </div>
+
+            <div class="book-star">✦</div>
+
+            <h1>我的圣诞收藏册</h1>
+
+            <div class="subtitle">
+                A Little Book of Happiness
+            </div>
+
+            <p>
+                把每一份小小的惊喜，好好收藏起来。
+            </p>
+
+            <div class="demo-label">
+                内部体验版 · V0.3
+            </div>
+
+        </header>
+
+        <section class="progress-section">
+
+            <div class="progress-heading">
+
+                <span>圣诞收藏进度</span>
+
+                <strong id="progress-text">0 / 7</strong>
+
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill"></div>
+            </div>
+
+            <p id="progress-message">
+                你的圣诞故事即将开始……
+            </p>
+
+        </section>
+
+        <section id="collection-grid"
+                 class="collection-grid">
+        </section>
+
+        <section class="keeper-message">
+
+            <img src="images/bear.png"
+                 alt="熊熊">
+
+            <div>
+                <strong>熊熊的小小留言</strong>
+
+                <p>
+                    每一份惊喜都值得珍藏。
+                    即使兑换过了，也不要把它忘记哦！
+                </p>
+            </div>
+
+        </section>
+
+        <a href="gacha.html" class="main-button">
+            前往圣诞扭蛋屋
+        </a>
+
+        <button id="reset-demo" class="reset-button">
+            清空测试收藏
+        </button>
+
+        <footer>
+            Made with a little Christmas magic.
+            <br>
+            Christmas 2026 · Shane
+        </footer>
+
+    </main>
+
+    <dialog id="ticket-dialog">
+
+        <div class="ticket">
+
+            <div class="edition">
+                CHRISTMAS SPECIAL · 2026
+            </div>
+
+            <div id="ticket-rarity"></div>
+
+            <div id="ticket-icon"></div>
+
+            <h2 id="ticket-name"></h2>
+
+            <p id="ticket-description"></p>
+
+            <div class="ticket-divider"></div>
+
+            <p id="ticket-number"></p>
+
+            <p id="ticket-date"></p>
+
+            <p id="ticket-expiry"></p>
+
+            <div id="ticket-status"></div>
+
+            <button id="redeem-button"
+                    class="main-button">
+                标记为已兑换
+            </button>
+
+            <button id="close-ticket"
+                    class="close-button">
+                收好这份惊喜
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+</html>
