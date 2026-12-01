@@ -6,9 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>圣诞惊喜扭蛋屋 · 2026</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="decor.css">
+    <link rel="stylesheet" href="characters.css">
+    <link
+        rel="icon"
+        type="image/png"
+        href="images/favicon.png?v=1"
+    >
     <script src="gift-engine.js" defer></script>
     <script src="mail-engine.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="characters.js" defer></script>
     <script src="music.js" defer></script>
 </head>
 
@@ -73,6 +81,13 @@
 
         </section>
 
+        <img
+            class="christmas-divider"
+            src="images/decor/divider.png"
+            alt=""
+            aria-hidden="true"
+        >
+
         <section class="calendar-section">
 
             <h2>圣诞扭蛋日历</h2>
@@ -96,33 +111,64 @@
 
         </section>
 
+        <img
+            class="christmas-divider"
+            src="images/decor/divider.png"
+            alt=""
+            aria-hidden="true"
+        >
+
         <section class="menu">
 
+           
             <button class="menu-card" data-page="gacha">
-                <span class="menu-icon">🎁</span>
+
+                <span class="menu-art">
+                    <img
+                        src="images/menu/gacha.png"
+                        alt="圣诞扭蛋屋"
+        >
+                </span>
+
                 <strong>圣诞扭蛋屋</strong>
-                <small>今天会有什么惊喜？</small>
+                <small>每天一份小惊喜</small>
+
             </button>
 
             <button class="menu-card" data-page="calendar">
-                <span class="menu-icon">📅</span>
+
+                <span class="menu-art">
+                    <img
+                        src="images/menu/calendar.png"
+                        alt="圣诞日历"
+        >
+                </span>
+
                 <strong>圣诞日历</strong>
-                <small>每天解锁一份快乐</small>
+                <small>七天 · 七份惊喜</small>
+
             </button>
 
             <button class="menu-card" data-page="collection">
-                <span class="menu-icon">🎫</span>
-                <strong>我的收藏</strong>
-                <small>珍藏每一份惊喜</small>
+
+                <span class="menu-art">
+                    <img
+                        src="images/menu/collection.png"
+                        alt="我的收藏册"
+        >
+                </span>
+
+                <strong>我的收藏册</strong>
+                <small>收藏每一份快乐</small>
+
             </button>
 
-            
             <button class="menu-card" data-page="mail">
 
-                <span class="home-mail-icon">
+                <span class="menu-art home-mail-icon">
 
                     <img
-                        src="images/mail/envelope-unread.png"
+                        src="images/menu/mail.png"
                         alt="圣诞信箱"
                     >
 
@@ -143,21 +189,119 @@
 
         </section>
 
-        <section class="message">
-            <p>🐻 <strong>熊熊</strong></p>
-            <p>
-                圣诞扭蛋屋正在准备中，<br>
-                记得回来看看哦！
-            </p>
+        
+        <section class="shopkeepers-board">
 
-            <p>🐕 <strong>Benny</strong></p>
-            <p>汪！七份惊喜，一份都不会少！</p>
+            <header class="shopkeepers-header">
+
+                <span class="shopkeepers-edition">
+                    ✦ SHOPKEEPERS' CORNER ✦
+                </span>
+
+                <h2>店长的小小留言板</h2>
+
+                <p>来自圣诞小店的每日问候</p>
+
+            </header>
+
+            <!-- Bear -->
+
+            <div class="keeper-row keeper-bear">
+
+                <img
+                    class="keeper-avatar"
+                    src="images/characters/bear-avatar.png"
+                    alt="熊熊"
+                >
+
+                <div class="keeper-dialogue">
+
+                    <div class="keeper-name">
+                        店长 · 熊熊
+                    </div>
+
+                    <div
+                        class="keeper-bubble"
+                        id="bear-daily-message"
+                    >
+                        圣诞礼物正在秘密准备中，
+                        记得回来看看哦！
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Benny -->
+
+            <div class="keeper-row keeper-benny">
+
+                <img
+                    class="keeper-avatar"
+                    src="images/characters/benny-avatar.png"
+                    alt="Benny"
+                >
+
+                <div class="keeper-dialogue">
+
+                    <div class="keeper-name">
+                        首席惊喜官 · Benny
+                    </div>
+
+                    <div
+                        class="keeper-bubble"
+                        id="benny-daily-message"
+                    >
+                        汪！七份惊喜已经准备好了，
+                        不过熊熊不让我提前告诉你。
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="shopkeepers-footer">
+                CHRISTMAS SPECIAL · 2026
+            </div>
+
         </section>
 
-        <footer>
-            <p>愿这个冬天，有温暖，也有惊喜。</p>
-            <small>Made with love · Christmas 2026</small>
+        
+        <footer class="christmas-footer">
+
+            <img
+                class="christmas-footer-art"
+                src="images/decor/footer.png"
+                alt="熊熊和 Benny 在圣诞小店门前等你"
+                loading="lazy"
+            >
+
+            <p class="christmas-footer-message">
+                愿每一份小小的惊喜，<br>
+                都能带给你大大的快乐。
+            </p>
+
+            <p class="christmas-footer-english">
+                Made with a Little Christmas Magic
+            </p>
+
+            <img
+                class="christmas-emblem"
+                src="images/decor/emblem.png"
+                alt="Christmas Special 2026"
+                loading="lazy"
+            >
+
+            <small class="christmas-footer-credit">
+                熊熊 &amp; Benny · Christmas Special 2026
+            </small>
+
+            <small class="christmas-footer-credit">
+                EST. 2026
+            </small>
+
         </footer>
+
 
     </main>
 

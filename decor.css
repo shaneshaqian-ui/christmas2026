@@ -1,0 +1,206 @@
+
+/* ========================================
+   V0.7.3 — Christmas Decorations
+   ======================================== */
+
+/* Christmas divider */
+
+.christmas-divider {
+    display: block;
+    width: 85%;
+    max-width: 420px;
+    height: auto;
+
+    margin: 24px auto;
+
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Decorative welcome card */
+
+.christmas-corner-card {
+    position: relative;
+
+    padding: 65px 35px;
+
+    background-color: #fffaf1;
+    background-image:
+        linear-gradient(
+            #fffaf1bb,
+            #fffaf1bb
+        ),
+        url("images/decor/corner.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid #dfd0b8;
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+/* Christmas footer */
+
+.christmas-footer {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 48px auto 0;
+    padding: 0 0 24px;
+
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.christmas-footer-art {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 16px;
+    border: 1px solid #dfd0b8;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 6px 20px #78634e15;
+}
+
+.christmas-footer-message {
+    margin: 24px 12px 12px;
+
+    color: #405b49;
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 1px;
+}
+
+.christmas-footer-english {
+    color: #78634e;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+}
+
+.christmas-footer-credit {
+    display: block;
+
+    margin-top: 12px;
+
+    color: #b39765;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* 2026 commemorative emblem */
+
+.christmas-emblem {
+    display: block;
+
+    width: 120px;
+    max-width: 100%;
+    height: auto;
+
+    margin: 24px auto 16px;
+
+    filter: drop-shadow(
+        0 4px 6px #78634e25
+    );
+}
+
+/* Mobile adaptation */
+
+@media (max-width: 600px) {
+
+    .christmas-divider {
+        max-width: 280px;
+        margin: 18px auto;
+    }
+
+    .christmas-corner-card {
+        padding: 40px 20px;
+        border-radius: 14px;
+    }
+
+    .christmas-footer {
+        margin-top: 32px;
+        padding-bottom: 18px;
+    }
+
+    .christmas-footer-art {
+        border-radius: 12px;
+    }
+
+    .christmas-footer-message {
+        font-size: 14px;
+    }
+
+    .christmas-footer-english {
+        font-size: 11px;
+    }
+
+    .christmas-emblem {
+        width: 95px;
+    }
+}
+
+
+/* V0.7.3 — Final Visual Refinement */
+
+/* Footer spacing */
+
+.christmas-footer {
+    width: calc(100% - 32px);
+    margin: 40px auto 0;
+}
+
+/* Commemorative emblem */
+
+.christmas-emblem {
+    width: 145px;
+    margin: 24px auto 18px;
+}
+
+/* Divider spacing */
+
+.christmas-divider {
+    margin: 18px auto;
+}
+
+/* Mobile refinement */
+
+@media (max-width: 600px) {
+
+    .christmas-footer {
+        width: calc(100% - 24px);
+        margin-top: 28px;
+    }
+
+    .christmas-emblem {
+        width: 115px;
+    }
+
+    .christmas-divider {
+        margin: 14px auto;
+    }
+}
+
+.christmas-divider {
+    mix-blend-mode: normal;
+
+    mask-image: radial-gradient(
+        ellipse 58% 48% at center,
+        #000 65%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: radial-gradient(
+        ellipse 58% 48% at center,
+        #000 65%,
+        transparent 100%
+    );
+}

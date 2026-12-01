@@ -7,6 +7,12 @@
     <title>圣诞扭蛋屋</title>
     <link rel="stylesheet" href="gacha.css">
     <link rel="stylesheet" href="gift-art.css">
+    <link rel="stylesheet" href="decor.css">
+    <link
+        rel="icon"
+        type="image/png"
+        href="images/favicon.png?v=1"
+    >
     <script src="music.js" defer></script>
     <script src="gift-engine.js" defer></script>
     <script src="gift-art.js" defer></script>
@@ -120,19 +126,6 @@
         转动扭蛋机
     </button>
 
-    <p id="status" aria-live="polite">
-        点击旋钮，开启你的圣诞惊喜
-    </p>
-
-    <section class="mascot-message">
-        <p>🐻 熊熊：每一颗扭蛋都藏着一份心意。</p>
-        <p>🐕 Benny：汪！快来试试看吧！</p>
-    </section>
-
-    <p class="notice">
-        正式活动将于 2026 年 12 月 21 日开启。
-    </p>
-
 </main>
 
 <div id="reward-overlay" class="reward-overlay" hidden>
@@ -160,7 +153,38 @@
 
 </div>
 
-<footer>Made with love · Christmas 2026</footer>
+
+<footer class="christmas-footer">
+
+    <img
+        class="christmas-divider"
+        src="images/decor/divider.png"
+        alt=""
+        aria-hidden="true"
+    >
+
+    <img
+        class="christmas-footer-art"
+        src="images/decor/footer.png"
+        alt="圣诞小店"
+        loading="lazy"
+    >
+
+    <p class="christmas-footer-message">
+        每一颗扭蛋里，<br>
+        都藏着一份小小的快乐。
+    </p>
+
+    <p class="christmas-footer-english">
+        A Little Surprise, A Little Happiness
+    </p>
+
+    <small class="christmas-footer-credit">
+        熊熊 &amp; Benny · Christmas Special 2026
+    </small>
+
+</footer>
+
 
 </body>
 </html>

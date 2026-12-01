@@ -528,3 +528,173 @@ footer {
         animation: none;
     }
 }
+
+
+/* ========================================
+   V0.7.2 — Watercolor Menu Cards
+   ======================================== */
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.menu-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 260px;
+    padding: 20px 14px;
+
+    background: #fffaf1;
+    border: 1px solid #dfd0b8;
+    border-radius: 18px;
+
+    box-shadow: 0 4px 12px #78634e0d;
+
+    cursor: pointer;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease,
+        background .3s ease;
+}
+
+/* Watercolor illustrations */
+
+.menu-card .menu-art {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto 14px;
+}
+
+.menu-card .menu-art img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    mix-blend-mode: multiply;
+
+    border-radius: 12px;
+
+    transition: transform .4s ease;
+}
+
+/* Typography */
+
+.menu-card strong {
+    display: block;
+
+    font-size: 19px;
+    color: #405b49;
+    letter-spacing: 1px;
+
+    margin-bottom: 6px;
+}
+
+.menu-card small {
+    display: block;
+
+    font-size: 12px;
+    line-height: 1.6;
+    color: #78634e;
+}
+
+/* Unread mail */
+
+.menu-card.has-unread-mail {
+    background: #fff5df;
+    border-color: #b39765;
+}
+
+#home-mail-badge {
+    top: 2px;
+    right: 2px;
+    z-index: 2;
+}
+
+/* Desktop hover effects */
+
+@media (hover: hover) {
+
+    .menu-card:hover {
+        transform: translateY(-5px);
+
+        border-color: #b39765;
+
+        box-shadow:
+            0 10px 24px #78634e20;
+    }
+
+    .menu-card:hover .menu-art img {
+        transform: scale(1.045);
+    }
+}
+
+.menu-card:active {
+    transform: scale(.98);
+}
+
+.menu-card:focus-visible {
+    outline: 2px solid #b39765;
+    outline-offset: 4px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .menu {
+        gap: 12px;
+    }
+
+    .menu-card {
+        min-height: 0;
+        padding: 14px 8px;
+        border-radius: 14px;
+    }
+
+    .menu-card .menu-art {
+        max-width: 135px;
+        margin-bottom: 10px;
+    }
+
+    .menu-card strong {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+
+    .menu-card small {
+        font-size: 11px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu-card,
+    .menu-card .menu-art img {
+        transition: none;
+    }
+
+    .menu-card:hover,
+    .menu-card:active,
+    .menu-card:hover .menu-art img {
+        transform: none;
+    }
+}
