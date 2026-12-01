@@ -1,0 +1,16 @@
+
+{
+    "id": "XMAS-2026-1224",
+    "date": "2026-12-24",
+    "name": "晚餐兑换券",
+    "subtitle": "A Feast of East and West",
+    "icon": "🍽️",
+    "image": "images/gifts/dinner.png",
+    "rarity": "SR",
+    "description": "从香嫩的牛排到热腾腾的拉面，从美味的蛋包饭到精致的西餐，今晚想吃什么就吃什么！愿美食带给你满满的快乐。平安夜快乐！",
+    "bearMessage": "餐厅任选，菜单任选！",
+    "bennyMessage": "拉面、蛋包饭、牛排……我全都想吃！",
+    "terms": "凭此券免费兑换一次双人晚餐，餐厅及菜品任选，限兑换一次。",
+    "expiry": "2027-12-24",
+    "redeemable": true
+}

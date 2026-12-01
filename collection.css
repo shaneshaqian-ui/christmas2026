@@ -193,6 +193,11 @@ h1 {
     grid-column: 1 / -1;
 }
 
+.collection-card[data-rarity="UR"] {
+    border-color: #a88bbd;
+    background: #f2e8f7;
+}
+
 .collection-card[data-rarity="SSR"] {
     border-color: #c6a14c;
     box-shadow: 0 0 18px #d9b55c30;
@@ -417,4 +422,179 @@ dialog::backdrop {
         width: 75px;
         height: 100px;
     }
+}
+
+
+/* V0.4.1 — UR Collection */
+
+[hidden] {
+    display: none !important;
+}
+
+.collection-card[data-rarity="UR"] {
+
+    background: radial-gradient(
+        ellipse at center,
+        #f7efff,
+        #dfc9ef
+    );
+
+    border: 4px double #b39765;
+
+    box-shadow:
+        0 0 15px #b78be450,
+        0 0 30px #b78be425;
+}
+
+.collection-card[data-rarity="UR"] .card-name {
+    color: #674980;
+}
+
+.collection-card[data-rarity="UR"] .view-ticket {
+    background: #674980;
+}
+
+.ticket:has(#redeem-button[hidden]) {
+
+    background: radial-gradient(
+        ellipse at center,
+        #f7efff,
+        #dfc9ef
+    );
+
+    border-color: #b39765;
+}
+
+.ticket:has(#redeem-button[hidden]) #ticket-name {
+    color: #674980;
+}
+
+
+/* V0.5.3 - Official Ticket Details */
+
+.ticket-subtitle {
+    color: #b39765;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    margin: 8px 0 20px;
+}
+
+.ticket-mascots {
+    background: rgba(179, 151, 101, 0.08);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin: 18px 0;
+    text-align: left;
+}
+
+.ticket-mascots p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+.ticket-terms {
+    border: 1px dashed #b39765;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 18px 0;
+}
+
+.ticket-terms h3 {
+    color: #b39765;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin: 0 0 8px;
+}
+
+.ticket-terms p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+#ticket-dialog {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.ticket:has(#redeem-button[hidden])
+.ticket-mascots {
+    background: rgba(151, 102, 195, 0.1);
+}
+
+
+/* V0.5.5 - Gift Status */
+
+.collection-card[data-status="redeemed"]
+.card-status {
+    color: #934747;
+    font-weight: bold;
+}
+
+.collection-card[data-status="expired"]
+.card-status {
+    color: #89847b;
+}
+
+.collection-card[data-status="expired"]
+.gift-art {
+    filter: saturate(0.45);
+    opacity: 0.8;
+}
+
+.collection-card[data-status="permanent"]
+.card-status {
+    color: #9766c3;
+    font-weight: bold;
+}
+
+.collection-card[data-status="available"]
+.card-status {
+    color: #52775b;
+}
+
+
+/* V0.5.5 - Official Redemption Stamp */
+
+.ticket.redeemed::after {
+    content: "已兑换";
+    position: absolute;
+    top: 65px;
+    right: 12px;
+    padding: 8px 16px;
+    border: 3px double #934747;
+    border-radius: 5px;
+    color: #934747;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    transform: rotate(15deg);
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.ticket {
+    position: relative;
+}
+
+.ticket[data-status="expired"] #ticket-status {
+    color: #89847b;
+}
+
+.ticket[data-status="redeemed"] #ticket-status {
+    color: #934747;
+}
+
+.ticket[data-status="permanent"] #ticket-status {
+    color: #9766c3;
+}
+
+#redeem-button:disabled {
+    background: #d8d0c4;
+    color: #89847b;
+    cursor: not-allowed;
+    box-shadow: none;
 }

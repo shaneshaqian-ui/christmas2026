@@ -10,8 +10,10 @@
     <title>我的圣诞收藏册</title>
 
     <link rel="stylesheet" href="collection.css">
-
+    <link rel="stylesheet" href="gift-art.css">
     <script src="music.js" defer></script>
+    <script src="gift-engine.js" defer></script>
+    <script src="gift-art.js" defer></script>
     <script src="collection.js" defer></script>
 </head>
 
@@ -46,10 +48,6 @@
             <p>
                 把每一份小小的惊喜，好好收藏起来。
             </p>
-
-            <div class="demo-label">
-                内部体验版 · V0.3
-            </div>
 
         </header>
 
@@ -97,7 +95,7 @@
             前往圣诞扭蛋屋
         </a>
 
-        <button id="reset-demo" class="reset-button">
+        <button id="reset-demo" class="reset-button" hidden>
             清空测试收藏
         </button>
 
@@ -123,7 +121,19 @@
 
             <h2 id="ticket-name"></h2>
 
+            <p id="ticket-subtitle" class="ticket-subtitle"></p>
+
             <p id="ticket-description"></p>
+
+            <div class="ticket-mascots">
+                <p id="ticket-bear"></p>
+                <p id="ticket-benny"></p>
+            </div>
+
+            <div class="ticket-terms">
+                <h3>兑换说明</h3>
+                <p id="ticket-terms"></p>
+            </div>
 
             <div class="ticket-divider"></div>
 

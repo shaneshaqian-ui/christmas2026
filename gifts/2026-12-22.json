@@ -1,0 +1,16 @@
+
+{
+    "id": "XMAS-2026-1222",
+    "date": "2026-12-22",
+    "name": "零食兑换券",
+    "subtitle": "A Little Box of Happiness",
+    "icon": "🍫",
+    "image": "images/gifts/snacks.png",
+    "rarity": "R",
+    "description": "快乐有时候很简单，一块巧克力、一包薯片，或者一盒喜欢了很久的小零食。今天的快乐零食，由熊熊小店承包！",
+    "bearMessage": "喜欢什么就选什么！",
+    "bennyMessage": "本店提供专业试吃服务！",
+    "terms": "凭此券免费兑换一份自选零食礼包，限兑换一次。",
+    "expiry": "2027-12-22",
+    "redeemable": true
+}

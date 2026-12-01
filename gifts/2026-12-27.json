@@ -1,0 +1,16 @@
+
+{
+    "id": "XMAS-2026-1227",
+    "date": "2026-12-27",
+    "name": "甜品兑换券",
+    "subtitle": "A Sweet Little Ending",
+    "icon": "🍰",
+    "image": "images/gifts/dessert.png",
+    "rarity": "R",
+    "description": "草莓蛋糕、提拉米苏、焦糖布丁，还有各种各样好吃的小甜品。圣诞扭蛋活动虽然结束了，但甜甜的快乐不会结束。愿新的一年，也有吃不完的美味和数不清的小惊喜！",
+    "bearMessage": "甜品任选，快乐不限量！",
+    "bennyMessage": "建议把菜单上的都上一遍！",
+    "terms": "凭此券免费兑换一份自选甜品，种类任选，限兑换一次。",
+    "expiry": "2027-12-27",
+    "redeemable": true
+}

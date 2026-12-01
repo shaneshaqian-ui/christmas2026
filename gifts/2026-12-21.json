@@ -1,0 +1,16 @@
+
+{
+    "id": "XMAS-2026-1221",
+    "date": "2026-12-21",
+    "name": "冰淇淋兑换券",
+    "subtitle": "A Little Scoop of Happiness",
+    "icon": "🍦",
+    "image": "images/gifts/icecream.png",
+    "rarity": "R",
+    "description": "冬天也可以吃冰淇淋呀！无论是草莓、巧克力，还是突然想吃的其他口味，都可以用这张兑换券换一份属于你的甜甜快乐。",
+    "bearMessage": "口味任选！",
+    "bennyMessage": "可以分我一小口吗？",
+    "terms": "凭此券免费兑换一份冰淇淋，口味任选，限兑换一次。",
+    "expiry": "2027-12-21",
+    "redeemable": true
+}

@@ -1,0 +1,47 @@
+
+/* Christmas 2026 - Gift Artwork */
+
+.gift-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 16px;
+}
+
+#reward-icon,
+#ticket-icon,
+#ur-icon {
+    width: 240px;
+    height: 240px;
+    max-width: 100%;
+    margin: 12px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon {
+    width: 130px;
+    height: 130px;
+    margin: 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+
+    #reward-icon,
+    #ticket-icon,
+    #ur-icon {
+        width: 200px;
+        height: 200px;
+    }
+
+    .card-icon {
+        width: 105px;
+        height: 105px;
+    }
+}

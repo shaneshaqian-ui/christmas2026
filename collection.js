@@ -1,8 +1,7 @@
 
 (() => {
 
-    const STORAGE_KEY =
-        "christmas2026_demo_collection";
+    const STORAGE_KEY = "christmas2026_official_collection";
 
     const days = [21, 22, 23, 24, 25, 26, 27];
 
@@ -16,6 +15,37 @@
         document.getElementById("redeem-button");
 
     let selectedDay = null;
+
+    function isExpired(reward) {
+        if (!reward.expiry) return false;
+        return ChristmasGifts.today() > reward.expiry;
+    }
+
+    function getRewardStatus(reward) {
+        if (reward.redeemable === false) {
+            return "permanent";
+        }
+
+        if (reward.redeemed) {
+            return "redeemed";
+        }
+
+        if (isExpired(reward)) {
+            return "expired";
+        }
+        return "available";
+    }
+
+    function getStatusLabel(reward) {
+        const labels = {
+            available: "尚未兑换",
+            redeemed: "已兑换 · 永久纪念",
+            expired: "已过期 · 珍藏纪念",
+        permanent: "永久珍藏"
+        };
+        return labels[getRewardStatus(reward)];
+    }
+
 
     function loadCollection() {
 
@@ -106,9 +136,7 @@
             status.className = "card-status";
 
             status.textContent = reward
-                ? reward.redeemed
-                    ? "已兑换 · 永久纪念"
-                    : "未兑换"
+                ? getStatusLabel(reward)
                 : "敬请期待";
 
             card.append(date, icon, name, status);
@@ -129,6 +157,15 @@
 
                 card.appendChild(button);
             }
+
+            if (reward) {
+                card.dataset.status = getRewardStatus(reward);
+                renderGiftArt(
+                    card.querySelector(".card-icon"),
+                    reward
+                );
+            }
+
 
             grid.appendChild(card);
         });
@@ -155,6 +192,7 @@
         document.getElementById(id).textContent = value;
     }
 
+    
     function openTicket(day) {
 
         const collection = loadCollection();
@@ -166,12 +204,37 @@
         selectedDay = day;
 
         setText("ticket-rarity", reward.rarity);
-        setText("ticket-icon", reward.icon);
+
+        renderGiftArt(
+            document.getElementById("ticket-icon"),
+            reward
+        );
+
         setText("ticket-name", reward.name);
 
         setText(
             "ticket-description",
             reward.description
+        );
+
+        setText(
+            "ticket-subtitle",
+            reward.subtitle || ""
+        );
+
+        setText(
+            "ticket-bear",
+            "🐻 熊熊：" + (reward.bearMessage || "")
+        );
+
+        setText(
+            "ticket-benny",
+            "🐕 Benny：" + (reward.bennyMessage || "")
+        );
+
+        setText(
+            "ticket-terms",
+            reward.terms || ""
         );
 
         setText(
@@ -184,46 +247,78 @@
             `获得日期：${reward.receivedAt}`
         );
 
+        const status = getRewardStatus(reward);
+
         setText(
             "ticket-expiry",
-            `有效期至：${reward.expiry}`
+            reward.expiry
+                ? `有效期至：${reward.expiry}`
+                : "收藏期限：永久"
         );
 
         setText(
             "ticket-status",
-            reward.redeemed
-                ? "已兑换 · 珍藏纪念"
-                : "尚未兑换"
+            getStatusLabel(reward)
         );
 
-        redeemButton.disabled = reward.redeemed;
+        redeemButton.hidden = status === "permanent";
 
-        dialog.querySelector(".ticket")
-            .classList.toggle(
-                "redeemed",
-                reward.redeemed
-            );
+        redeemButton.disabled = status !== "available";
+
+        const buttonLabels = {
+            available: "标记为已兑换",
+            redeemed: "已完成兑换",
+            expired: "兑换券已过期",
+            permanent: "永久珍藏"
+        };
+
+        redeemButton.textContent = buttonLabels[status];
+
+        const ticket = document.querySelector(".ticket");
+
+        ticket.dataset.status = status;
+
+        ticket.classList.toggle(
+            "redeemed",
+            status === "redeemed"
+        );
 
         if (!dialog.open) {
             dialog.showModal();
         }
     }
 
+
     redeemButton.addEventListener("click", () => {
+
+        if (selectedDay === null) return;
 
         const collection = loadCollection();
 
         const reward = collection[selectedDay];
 
-        if (!reward || reward.redeemed) return;
+        if (!reward) return;
+
+        if (getRewardStatus(reward) !== "available") {
+
+            alert("这份惊喜目前无法兑换哦！");
+
+            openTicket(selectedDay);
+
+            return;
+        }
 
         const confirmed = confirm(
-            "确定要将这张测试兑换券标记为已兑换吗？"
+            `确定将「${reward.name}」标记为已兑换吗？\n\n` +
+            "请在实际收到礼物后再确认。\n" +
+            "确认后不可重复兑换，但兑换券将永久保留在收藏册中。"
         );
 
         if (!confirmed) return;
 
         reward.redeemed = true;
+
+        reward.redeemedAt = ChristmasGifts.today();
 
         if (saveCollection(collection)) {
 
@@ -232,6 +327,7 @@
             openTicket(selectedDay);
         }
     });
+
 
     document.getElementById("close-ticket")
         .addEventListener("click", () => {

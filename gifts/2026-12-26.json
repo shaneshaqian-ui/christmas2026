@@ -1,0 +1,22 @@
+
+{
+    "id": "XMAS-2026-1226",
+    "date": "2026-12-26",
+    "name": "许教授的神秘一吻",
+    "subtitle": "A Kiss Beyond the Stars",
+    "icon": "🦋",
+    "image": "images/gifts/butterfly.png",
+    "rarity": "UR",
+    "description": "恭喜你获得本次圣诞活动中最稀有的隐藏惊喜！当紫色蝴蝶翩翩飞舞，许教授为你送上了一份独一无二的 Boxing Day 礼物。",
+    "bearMessage": "本奖品由许教授独家赞助。",
+    "bennyMessage": "本店不提供真人配送服务。",
+    "terms": "永久珍藏，不可兑换实物，请自行想象。",
+    "note": "请自行想象，本店不负责后续剧情。",
+    "expiry": null,
+    "redeemable": false,
+    "animation": {
+        "script": "ur.js",
+        "stylesheet": "ur.css",
+        "handler": "showURReward"
+    }
+}

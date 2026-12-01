@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>圣诞信箱 · Christmas 2026</title>
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="mail.css">
+    <link rel="stylesheet" href="mail-animation.css">
+    <script src="music.js" defer></script>
+    <script src="gift-engine.js" defer></script>
+    <script src="mail-engine.js" defer></script>
+    <script src="mail-animation.js" defer></script>
+    <script src="mail.js" defer></script>
+
+</head>
+
+<body>
+
+    <nav class="top-nav">
+
+        <a href="index.html">← 返回圣诞小店</a>
+
+        <button id="music-toggle">
+            ♫ 音乐：关闭
+        </button>
+
+    </nav>
+
+    <main class="mail-book">
+
+        
+        <header class="mail-header">
+
+            <img class="mail-cover"
+                src="images/mail/mail-cover.png"
+                alt="圣诞邮局 · Christmas Post Office 2026">
+
+            <p class="intro">
+                有些惊喜藏在扭蛋里，<br>
+                有些温暖藏在信封里。
+            </p>
+
+        </header>
+
+
+        <section class="mail-summary">
+
+            <span id="mail-count">
+                收到 0 封来信
+            </span>
+
+            <span id="unread-count">
+                0 封未读
+            </span>
+
+        </section>
+
+        <section id="mail-list"
+                 class="mail-list">
+
+        </section>
+
+ 
+        <section class="post-office-footer">
+
+            <div class="post-office-message">
+
+                <p>
+                    每一封信都已贴好邮票，
+                    正在等待与你见面。
+                </p>
+
+                <small>
+                    NORTH POLE POST OFFICE
+                </small>
+
+            </div>
+
+            <img class="mail-footer-art"
+                src="images/mail/mail-footer.png"
+                alt="熊熊和 Benny 的圣诞邮局">
+
+        </section>
+
+
+        <a href="index.html"
+           class="home-button">
+
+            返回圣诞小店
+
+        </a>
+
+        <footer>
+
+            <p>寄出每一份温暖，收藏每一点快乐。</p>
+
+            <small>
+                Christmas Post Office · Est. 2026
+            </small>
+
+        </footer>
+
+    </main>
+
+    <!-- Letter reading window -->
+
+    <dialog id="letter-dialog">
+
+        <article class="letter-paper">
+
+            <p class="edition">
+                CHRISTMAS CORRESPONDENCE
+            </p>
+
+            <div class="letter-stamp">
+
+                <img src="images/mail/mail-stamp.png"
+                    alt="2026 圣诞限定纪念邮票">
+
+            </div>
+
+            <p id="letter-date"></p>
+
+            <h2 id="letter-title"></h2>
+
+            <p id="letter-subtitle"></p>
+
+            <div class="ornament">
+                ✧ ───── ✦ ───── ✧
+            </div>
+
+            <div id="letter-content"></div>
+
+            <p id="letter-signature"></p>
+
+            <button id="close-letter"
+                    class="close-button">
+
+                收好这封信
+
+            </button>
+
+        </article>
+
+    </dialog>
+
+</body>
+
+</html>

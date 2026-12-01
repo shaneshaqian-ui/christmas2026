@@ -8,6 +8,98 @@ const statusText = document.getElementById("status");
 const overlay = document.getElementById("reward-overlay");
 
 let state = "ready";
+let currentDay = null;
+let currentGift = null;
+
+
+
+const animationAssets = new Map();
+
+function loadAnimationAsset(url, type) {
+
+    const key = `${type}:${url}`;
+
+    if (animationAssets.has(key)) {
+        return animationAssets.get(key);
+    }
+
+    const promise = new Promise((resolve, reject) => {
+
+        const element = document.createElement(
+            type === "css" ? "link" : "script"
+        );
+
+        if (type === "css") {
+
+            element.rel = "stylesheet";
+            element.href = url;
+
+        } else {
+
+            element.src = url;
+        }
+
+        element.onload = () => resolve();
+
+        element.onerror = () => {
+
+            element.remove();
+
+            reject(
+                new Error(`Unable to load ${url}`)
+            );
+        };
+
+        document.head.appendChild(element);
+    });
+
+    animationAssets.set(key, promise);
+
+    promise.catch(() => {
+        animationAssets.delete(key);
+    });
+
+    return promise;
+}
+
+async function loadGiftAnimation(reward) {
+
+    const animation = reward.animation;
+
+    if (!animation) return null;
+
+    try {
+
+        await Promise.all([
+            loadAnimationAsset(
+                animation.stylesheet,
+                "css"
+            ),
+            loadAnimationAsset(
+                animation.script,
+                "js"
+            )
+        ]);
+
+        const handler = window[animation.handler];
+
+        if (typeof handler !== "function") {
+            throw new Error("Animation handler unavailable");
+        }
+
+        return handler;
+
+    } catch (error) {
+
+        console.warn(
+            "Special animation unavailable:",
+            error
+        );
+
+        return null;
+    }
+}
+
 
 // Decorative capsules
 
@@ -46,34 +138,6 @@ positions.forEach(([x, y], i) => {
     pool.appendChild(ball);
 });
 
-// Fictional demo rewards only
-
-const demoRewards = [
-    {
-        name: "圣诞小星星",
-        icon: "⭐",
-        rarity: "R",
-        description: "送你一颗闪闪发光的小星星。"
-    },
-    {
-        name: "冬日雪花",
-        icon: "❄️",
-        rarity: "R",
-        description: "收藏一片永远不会融化的雪花。"
-    },
-    {
-        name: "幸运铃铛",
-        icon: "🔔",
-        rarity: "SR",
-        description: "愿好运伴随你的每一天。"
-    },
-    {
-        name: "圣诞魔法",
-        icon: "🎄",
-        rarity: "SSR",
-        description: "来自圣诞扭蛋屋的一点点魔法。"
-    }
-];
 
 function playEffect(name) {
     if (typeof window.playGachaSound === "function") {
@@ -81,36 +145,77 @@ function playEffect(name) {
     }
 }
 
-function spin() {
+
+async function spin() {
+
     if (state !== "ready") return;
 
-    state = "spinning";
+    currentDay = ChristmasGifts.nextAvailableDay();
+    currentGift = null;
+
+    if (currentDay === null) {
+
+        statusText.textContent =
+            "今天没有可以领取的新惊喜啦！";
+
+        return;
+    }
+
+    state = "loading";
 
     knob.disabled = true;
     spinButton.disabled = true;
 
-    statusText.textContent = "扭蛋正在转动中……";
+    statusText.textContent =
+        "熊熊正在准备你的圣诞惊喜……";
+
+    try {
+
+        currentGift =
+            await ChristmasGifts.loadGift(currentDay);
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusText.textContent = error.message;
+
+        state = "ready";
+        knob.disabled = false;
+        spinButton.disabled = false;
+
+        return;
+    }
+
+    state = "spinning";
+
+    statusText.textContent =
+        "扭蛋正在转动……";
 
     machine.classList.add("spinning");
 
     playEffect("spin");
 
     setTimeout(() => {
+
         machine.classList.remove("spinning");
 
         droppedBall.hidden = false;
+        droppedBall.disabled = false;
 
         state = "waiting";
 
-        statusText.textContent = "扭蛋掉出来啦！";
-
         spinButton.textContent = "打开扭蛋";
         spinButton.disabled = false;
+
+        statusText.textContent =
+            "你的圣诞惊喜已经到达！";
 
         playEffect("drop");
 
     }, 1800);
 }
+
 
 function createSparkles() {
     const container = document.getElementById("sparkles");
@@ -133,45 +238,89 @@ function createSparkles() {
 }
 
 
+
 function openCapsule() {
 
     if (state !== "waiting") return;
+
+    if (!currentGift || currentDay === null) return;
+
+    let reward;
+
+    try {
+
+        reward = ChristmasGifts.saveGift(
+            currentDay,
+            currentGift
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        statusText.textContent =
+            "暂时无法保存惊喜，请再试一次。";
+
+        return;
+    }
 
     state = "revealing";
 
     spinButton.disabled = true;
     droppedBall.disabled = true;
 
-    const reward = demoRewards[
-        Math.floor(Math.random() * demoRewards.length)
-    ];
-
-    statusText.textContent = "正在打开你的惊喜……";
+    statusText.textContent =
+        "正在打开你的惊喜……";
 
     droppedBall.classList.add("opening");
 
-    setTimeout(() => {
+    setTimeout(async () => {
 
         droppedBall.hidden = true;
         droppedBall.classList.remove("opening");
 
-        document.getElementById("rarity").textContent =
-            reward.rarity;
+        statusText.textContent =
+            "这份惊喜已经收入收藏册啦！";
 
-        document.getElementById("reward-icon").textContent =
-            reward.icon;
+        if (reward.animation) {
 
-        document.getElementById("reward-name").textContent =
-            reward.name;
+            const handler = await loadGiftAnimation(reward);
 
-        document.getElementById("reward-description").textContent =
-            reward.description;
+            if (handler) {
+
+                try {
+
+                    handler(reward, finishReward);
+
+                    return;
+
+                } catch (error) {
+
+                    console.warn(
+                        "Special animation failed:",
+                        error
+                    );
+                }
+            }
+        }
+
+        document.getElementById("rarity")
+            .textContent = reward.rarity;
+
+        renderGiftArt(
+            document.getElementById("reward-icon"),
+            reward
+        );
+
+        document.getElementById("reward-name")
+            .textContent = reward.name;
+
+        document.getElementById("reward-description")
+            .textContent = reward.description;
 
         document.querySelector(".reward-card")
             .dataset.rarity = reward.rarity;
 
-        statusText.textContent = saveDemoReward(reward);
-        
         overlay.hidden = false;
 
         createSparkles();
@@ -180,6 +329,8 @@ function openCapsule() {
 
     }, 1200);
 }
+
+
 
 
 knob.addEventListener("click", spin);
@@ -194,21 +345,28 @@ spinButton.addEventListener("click", () => {
     }
 });
 
+
+function finishReward() {
+
+    overlay.hidden = true;
+
+    state = "ready";
+
+    currentDay = null;
+    currentGift = null;
+
+    knob.disabled = false;
+    spinButton.disabled = false;
+    droppedBall.disabled = false;
+
+    spinButton.textContent = "再转一次";
+
+    statusText.textContent = "还想再试一次吗？";
+}
+
 document.getElementById("close-reward")
-    .addEventListener("click", () => {
+    .addEventListener("click", finishReward);
 
-        overlay.hidden = true;
-
-        state = "ready";
-
-        knob.disabled = false;
-        spinButton.disabled = false;
-        droppedBall.disabled = false;
-
-        spinButton.textContent = "再转一次";
-
-        statusText.textContent = "还想再试一次吗？";
-    });
 
 // Christmas atmosphere
 
@@ -325,72 +483,3 @@ function updateShopkeepers() {
 updateShopkeepers();
 
 setInterval(updateShopkeepers, 150);
-
-
-// V0.3 — Save demo rewards
-
-function saveDemoReward(reward) {
-
-    const key = "christmas2026_demo_collection";
-
-    try {
-
-        const collection = JSON.parse(
-            localStorage.getItem(key) || "{}"
-        ) || {};
-
-        const days = [21, 22, 23, 24, 25, 26, 27];
-
-        const day = days.find(
-            d => !collection[d]
-        );
-
-        if (day === undefined) {
-
-            return "测试收藏册已经集满啦！";
-        }
-
-        const receivedAt =
-            new Intl.DateTimeFormat("sv-SE", {
-                timeZone: "Asia/Shanghai",
-                year: "numeric",
-                month: "2-digit",
-                day: "2-digit"
-            }).format(new Date());
-
-        collection[day] = {
-
-            name: reward.name,
-
-            icon: reward.icon,
-
-            rarity: reward.rarity,
-
-            description: reward.description,
-
-            number: `DEMO-2026-${day}`,
-
-            receivedAt: receivedAt,
-
-            expiry: `2027-12-${day}`,
-
-            redeemed: false
-        };
-
-        localStorage.setItem(
-            key,
-            JSON.stringify(collection)
-        );
-
-        return "这份惊喜已经收入收藏册啦！";
-
-    } catch (error) {
-
-        console.error(
-            "Unable to save reward:",
-            error
-        );
-
-        return "暂时无法保存这份惊喜。";
-    }
-}

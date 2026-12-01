@@ -1,0 +1,370 @@
+
+/* ========================================
+   CHRISTMAS POST OFFICE
+   Letter Opening Animation V0.6.2
+   ======================================== */
+
+.mail-opening-dialog {
+    position: fixed;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    overflow: hidden;
+    color: #78634e;
+}
+
+.mail-opening-dialog[open] {
+    display: grid;
+    place-items: center;
+}
+
+.mail-opening-dialog::backdrop {
+    background: #30281c88;
+    backdrop-filter: blur(7px);
+}
+
+.mail-opening-stage {
+    position: relative;
+    width: min(420px, 90vw);
+    height: 400px;
+    max-height: 90vh;
+    border: 3px double #b39765;
+    border-radius: 18px;
+    background: radial-gradient(
+        ellipse at center,
+        #fffaf1,
+        #eddfc7
+    );
+    box-shadow: 0 15px 60px #30281c44;
+    overflow: hidden;
+    text-align: center;
+}
+
+.mail-opening-heading {
+    position: absolute;
+    top: 24px;
+    width: 100%;
+    color: #b39765;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* Envelope artwork */
+
+.opening-envelope {
+    position: absolute;
+    width: 72%;
+    height: 50%;
+    left: 14%;
+    top: 30%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+.opening-envelope-sealed {
+    z-index: 3;
+    animation: sealed-envelope 2.6s ease both;
+}
+
+.opening-envelope-opened {
+    z-index: 2;
+    animation: opened-envelope 2.6s ease both;
+}
+
+/* Rising letter */
+
+.opening-paper {
+    position: absolute;
+    left: 28%;
+    top: 30%;
+    width: 44%;
+    height: 44%;
+    padding: 18px 10px;
+    border: 3px double #b39765;
+    border-radius: 4px;
+    background: #fffaf1;
+    box-shadow: 0 5px 20px #78634e22;
+    z-index: 1;
+    animation: paper-rise 2.6s ease both;
+}
+
+.opening-paper img {
+    display: block;
+    width: 65px;
+    max-width: 60%;
+    margin: 0 auto 12px;
+}
+
+.opening-paper p {
+    font-size: 11px;
+    color: #405b49;
+    letter-spacing: 1px;
+}
+
+.opening-paper-lines {
+    width: 80%;
+    height: 35px;
+    margin: 10px auto;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 10px,
+        #dfd0b8 10px,
+        #dfd0b8 11px
+    );
+}
+
+/* Golden sparkles */
+
+.mail-opening-sparkle {
+    position: absolute;
+    color: #c5a46c;
+    font-size: 20px;
+    opacity: 0;
+    pointer-events: none;
+    animation: mail-sparkle 1.6s ease both;
+}
+
+/* Status and skip button */
+
+.mail-opening-message {
+    position: absolute;
+    bottom: 65px;
+    left: 0;
+    width: 100%;
+    font-size: 14px;
+    color: #78634e;
+    letter-spacing: 1px;
+}
+
+.mail-opening-skip {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 18px;
+    border: 1px solid #b39765;
+    border-radius: 20px;
+    background: transparent;
+    color: #78634e;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Animation timeline */
+
+@keyframes sealed-envelope {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(.85);
+    }
+
+    18%, 32% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    40% {
+        opacity: 1;
+        transform: rotate(-3deg) scale(1.04);
+    }
+
+    55%, 100% {
+        opacity: 0;
+        transform: scale(.96);
+    }
+}
+
+@keyframes opened-envelope {
+
+    0%, 35% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+}
+
+@keyframes paper-rise {
+
+    0%, 45% {
+        opacity: 0;
+        transform: translateY(40px) scale(.7);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(0) scale(.9);
+    }
+
+    85% {
+        opacity: 1;
+        transform: translateY(-65px) scale(1.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-85px) scale(1.35);
+    }
+}
+
+@keyframes mail-sparkle {
+
+    0% {
+        opacity: 0;
+        transform: scale(.3);
+    }
+
+    40% {
+        opacity: .9;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-25px) scale(.5);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .mail-opening-stage {
+        height: 350px;
+    }
+
+    .mail-opening-heading {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .mail-opening-message {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mail-opening-stage * {
+        animation: none !important;
+    }
+}
+
+
+/* ========================================
+   V0.6.3 — Slow Letter Opening
+   ======================================== */
+
+.opening-envelope-sealed {
+    animation: sealed-envelope 5.5s ease both;
+}
+
+.opening-envelope-opened {
+    animation: opened-envelope 5.5s ease both;
+}
+
+.opening-paper {
+    animation: paper-rise 5.5s ease both;
+    z-index: 4;
+}
+
+/* Stage 1 — Sealed envelope */
+
+@keyframes sealed-envelope {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(.85);
+    }
+
+    15%, 33% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    40% {
+        opacity: 1;
+        transform: rotate(-3deg) scale(1.04);
+    }
+
+    51%, 100% {
+        opacity: 0;
+        transform: rotate(0) scale(1);
+    }
+}
+
+/* Stage 2 — Opened envelope */
+
+@keyframes opened-envelope {
+
+    0%, 33% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    51%, 62% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    87% {
+        opacity: 1;
+        transform: translateY(40px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+}
+
+/* Stage 3 — Rising letter */
+
+@keyframes paper-rise {
+
+    0%, 62% {
+        opacity: 0;
+        transform: translateY(35px) scale(.65);
+    }
+
+    68% {
+        opacity: 1;
+        transform: translateY(10px) scale(.7);
+    }
+
+    87% {
+        opacity: 1;
+        transform: translateY(-65px) scale(1.1);
+    }
+
+    93% {
+        opacity: 1;
+        transform: translateY(-65px) scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-65px) scale(1.45);
+    }
+}

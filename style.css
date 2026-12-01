@@ -333,207 +333,198 @@ footer {
 }
 
 
-/* Christmas Preview Notice */
+/* V0.5.8 — Interactive Christmas Calendar */
 
-.preview-notice {
-    position: relative;
+.calendar-day {
+    font-family: inherit;
+    color: var(--brown);
+    min-width: 0;
+    transition: background .2s, transform .2s,
+                box-shadow .2s;
+}
 
-    max-width: 680px;
-    margin: 25px auto;
-    padding: 25px 30px;
+.calendar-day.special {
+    border: 2px solid var(--gold);
+}
 
+.calendar-day[data-status="locked"] {
+    background: #eee8dd;
+    color: #998b78;
+    cursor: default;
+}
+
+.calendar-day[data-status="locked"] span {
+    color: #998b78;
+}
+
+.calendar-day[data-status="claimed"] {
+    background: #e4ecdf;
+    border-color: #a6b69b;
+    color: var(--green);
+    cursor: pointer;
+}
+
+.calendar-day[data-status="claimed"] span {
+    color: var(--green);
+}
+
+.calendar-day[data-status="available"] {
+    background: #fff0cc;
+    border-color: var(--gold);
+    color: #9a7636;
+    cursor: pointer;
+}
+
+.calendar-day[data-status="available"] span {
+    color: #9a7636;
+}
+
+.calendar-day[data-status="today"] {
+    background: var(--red);
+    border-color: var(--gold);
+    color: var(--paper);
+    cursor: pointer;
+    box-shadow: 0 3px 12px #93474730;
+}
+
+.calendar-day[data-status="today"] span {
+    color: var(--paper);
+}
+
+.calendar-day:not(:disabled):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #78634e25;
+}
+
+.calendar-day:disabled {
+    opacity: 1;
+}
+
+.calendar-day:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.calendar-progress {
+    margin: 24px auto 0;
+    max-width: 480px;
     text-align: center;
-
-    background: radial-gradient(
-        ellipse at center,
-        #fffdf7,
-        #f2e6d1
-    );
-
-    border: 4px double #b39765;
-    border-radius: 14px;
-
-    box-shadow: 0 6px 20px #78634e12;
 }
 
-.preview-edition {
-    color: #b39765;
-    font-size: 10px;
-    letter-spacing: 3px;
+#calendar-progress-text {
+    color: var(--green);
+    font-size: 14px;
 }
 
-.preview-keepers {
+.calendar-progress-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#calendar-progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--green);
+    border-radius: 10px;
+    transition: width .4s ease;
+}
+
+#calendar-hint {
+    color: var(--brown);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+
+    .calendar-day {
+        padding: 12px 2px;
+    }
+
+    .calendar-progress {
+        margin-top: 20px;
+    }
+}
+
+
+/* ========================================
+   V0.6.3 — Christmas Mail Notification
+   ======================================== */
+
+.home-mail-icon {
+    position: relative;
+    display: block;
+    width: 85px;
+    height: 65px;
+    margin: 0 auto 8px;
+}
+
+.home-mail-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+#home-mail-badge {
+    position: absolute;
+    top: -4px;
+    right: -5px;
+
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
 
-    margin: 12px 0 5px;
-}
-
-.preview-keepers img {
-    width: 100px;
-    height: 120px;
-    object-fit: contain;
-
-    animation: previewBreathing
-        3s ease-in-out infinite;
-}
-
-.preview-keepers img:last-child {
-    animation-delay: .8s;
-}
-
-.preview-star {
-    color: #b39765;
-    font-size: 25px;
-}
-
-.preview-notice h2 {
-    color: #405b49;
-    font-size: 25px;
-    margin: 10px 0 15px;
-}
-
-.preview-notice p {
-    max-width: 450px;
-    margin: 12px auto;
-
-    color: #78634e;
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.preview-notice .preview-greeting {
-    color: #405b49;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.preview-button {
-    display: inline-block;
-
-    margin: 10px auto;
-    padding: 12px 30px;
-
-    background: #405b49;
+    background: var(--red);
     color: #fffaf1;
+    border: 2px solid #fffaf1;
+    border-radius: 50%;
 
-    border: 1px solid #b39765;
-    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
 
-    text-decoration: none;
-    font-size: 14px;
-
-    box-shadow: 0 4px 12px #405b4925;
-
-    transition: all .2s ease;
+    box-shadow: 0 2px 8px #93474744;
 }
 
-.preview-button:hover {
-    background: #52775b;
-    transform: translateY(-2px);
+#home-mail-badge[hidden] {
+    display: none !important;
 }
 
-.preview-divider {
-    height: 1px;
-    margin: 15px 0;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #b39765,
-        transparent
-    );
+.menu-card.has-unread-mail {
+    border-color: var(--gold);
+    background: #fff5df;
 }
 
-.preview-notice .preview-date {
-    color: #934747;
+.menu-card.has-unread-mail #home-mail-note {
+    color: var(--red);
     font-weight: bold;
 }
 
-.preview-notice .preview-note {
-    font-size: 12px;
-    color: #a18e75;
+.menu-card.has-unread-mail .home-mail-icon {
+    animation: home-mail-float 3s ease-in-out infinite;
 }
 
-.preview-signature {
-    margin-top: 15px;
-    color: #405b49;
-    font-size: 13px;
-    letter-spacing: 2px;
-}
-
-@keyframes previewBreathing {
+@keyframes home-mail-float {
 
     0%, 100% {
         transform: translateY(0);
     }
 
     50% {
-        transform: translateY(-5px);
-    }
-}
-
-@media (max-width: 600px) {
-
-    .preview-notice {
-        margin: 20px 12px;
-        padding: 20px 15px;
-    }
-
-    .preview-keepers img {
-        width: 85px;
-        height: 100px;
-    }
-
-    .preview-notice h2 {
-        font-size: 22px;
-    }
-
-    .preview-edition {
-        font-size: 9px;
-        letter-spacing: 2px;
+        transform: translateY(-4px);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    .preview-keepers img {
+    .menu-card.has-unread-mail .home-mail-icon {
         animation: none;
-    }
-}
-
-/* Preview image size hotfix */
-
-.preview-keepers {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.preview-keepers img {
-    display: block;
-    width: 100px !important;
-    max-width: 100px !important;
-    height: 120px !important;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-@media (max-width: 600px) {
-
-    .preview-keepers img {
-        width: 65px !important;
-        max-width: 65px !important;
-        height: 80px !important;
-    }
-
-    .preview-notice {
-        box-sizing: border-box;
-        margin: 15px 10px;
-        padding: 18px 12px;
     }
 }

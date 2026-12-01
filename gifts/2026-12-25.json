@@ -1,0 +1,16 @@
+
+{
+    "id": "XMAS-2026-1225",
+    "date": "2026-12-25",
+    "name": "神秘圣诞礼物券",
+    "subtitle": "A Little Christmas Mystery",
+    "icon": "🎁",
+    "image": "images/gifts/christmas-gift.png",
+    "rarity": "SSR",
+    "description": "圣诞老人悄悄留下了一份神秘礼物。至于里面究竟是什么……熊熊说不能提前透露，Benny 已经签署了保密协议。愿这份小小的惊喜，为你的圣诞节增添一点快乐。Merry Christmas!",
+    "bearMessage": "本店最高机密！",
+    "bennyMessage": "汪！我什么都不知道！",
+    "terms": "凭此券免费兑换一份神秘圣诞礼物，具体礼物内容将在兑换时揭晓，限兑换一次。",
+    "expiry": "2027-12-25",
+    "redeemable": true
+}

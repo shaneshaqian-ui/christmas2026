@@ -326,6 +326,8 @@
     // Browser requires a user interaction.
 
     document.addEventListener("click", event => {
+        if (event.target.closest(".ur-overlay")) return;
+        if (event.target.closest("#ur-test")) return;
 
         if (
             button &&

@@ -1,0 +1,16 @@
+
+{
+    "id": "XMAS-2026-1223",
+    "date": "2026-12-23",
+    "name": "电影兑换券",
+    "subtitle": "A Little Cinema Date",
+    "icon": "🎬",
+    "image": "images/gifts/movie.png",
+    "rarity": "SR",
+    "description": "选一部你喜欢的电影，准备好爆米花和小零食，把忙碌的世界暂时关在门外。一起度过一段属于电影的快乐时光吧！",
+    "bearMessage": "电影由你决定！",
+    "bennyMessage": "爆米花由我负责！",
+    "terms": "凭此券免费兑换一次双人电影之旅，电影任选，包含电影票、爆米花及饮料，限兑换一次。",
+    "expiry": "2027-12-23",
+    "redeemable": true
+}
