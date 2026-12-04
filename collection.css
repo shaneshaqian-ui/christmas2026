@@ -598,3 +598,96 @@ dialog::backdrop {
     cursor: not-allowed;
     box-shadow: none;
 }
+
+
+/* V0.8.0e — SSR Collection Integration */
+
+.collection-card[data-rarity="SSR"]
+.card-subtitle {
+    margin: 8px 0;
+    color: #b39765;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.collection-card[data-status="unrevealed"]
+.card-status {
+    color: #b39765;
+    font-weight: bold;
+}
+
+.collection-card[data-status="unrevealed"]
+.view-ticket {
+    background: #934747;
+}
+
+.ssr-replay-button {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 20px auto 12px;
+    padding: 12px 24px;
+
+    border: 1px solid #b39765;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #934747,
+        #ad6262
+    );
+
+    color: #fffaf1;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    box-shadow: 0 4px 12px #93474725;
+    transition: transform .2s ease;
+}
+
+.ssr-replay-button:hover {
+    transform: translateY(-2px);
+}
+
+.ssr-replay-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.ticket[data-status="unrevealed"]
+#ticket-status {
+    color: #b39765;
+}
+
+.ticket[data-rarity="SSR"] {
+    border-color: #c6a14c;
+}
+
+.collection-card[data-rarity="SSR"]
+.card-icon .gift-art {
+    width: min(260px, 100%);
+    height: auto;
+    aspect-ratio: 752 / 496;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+
+    .collection-card[data-rarity="SSR"]
+    .card-icon .gift-art {
+        width: min(220px, 100%);
+    }
+
+    .ssr-replay-button {
+        font-size: 13px;
+        padding: 11px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ssr-replay-button {
+        transition: none;
+    }
+}

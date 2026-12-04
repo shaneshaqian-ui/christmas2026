@@ -1,0 +1,393 @@
+
+/* SSR Christmas Unwrapping */
+
+.ssr-dialog {
+    width: min(520px, 92vw);
+    max-height: 92dvh;
+    padding: 0;
+    border: 1px solid #c9ac76;
+    border-radius: 22px;
+    background: #fffaf1;
+    color: #78634e;
+    box-shadow: 0 20px 80px #0005;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.ssr-dialog::backdrop {
+    background: rgba(35, 25, 20, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.ssr-stage {
+    position: relative;
+    padding: 28px 24px;
+    text-align: center;
+    font-family: Georgia, "Microsoft YaHei", serif;
+}
+
+.ssr-edition {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b39765;
+}
+
+.ssr-rarity {
+    margin: 12px 0;
+    font-size: 32px;
+    letter-spacing: 5px;
+    color: #b39765;
+    text-shadow: 0 0 18px #e7ce96;
+}
+
+.ssr-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 752 / 496;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f8efe1;
+}
+
+.ssr-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ssr-art img.is-active {
+    opacity: 1;
+}
+
+.ssr-title {
+    margin: 20px 0 10px;
+    font-size: 24px;
+    color: #934747;
+}
+
+.ssr-description {
+    min-height: 54px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #78634e;
+}
+
+.ssr-progress {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.ssr-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dfd0b8;
+    transition: background 0.4s, transform 0.4s;
+}
+
+.ssr-dot.is-active {
+    background: #b39765;
+    transform: scale(1.35);
+}
+
+.ssr-next {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #b39765;
+    border-radius: 12px;
+    background: #934747;
+    color: #fffaf1;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.ssr-next:hover {
+    background: #783838;
+}
+
+.ssr-next:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.ssr-close {
+    margin-top: 16px;
+    padding: 8px 16px;
+    border: none;
+    background: transparent;
+    color: #a18a70;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.ssr-footer {
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b39765;
+}
+
+@media (max-width: 600px) {
+    .ssr-stage {
+        padding: 22px 16px;
+    }
+
+    .ssr-title {
+        font-size: 21px;
+    }
+
+    .ssr-description {
+        font-size: 14px;
+    }
+
+    .ssr-rarity {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ssr-art img,
+    .ssr-dot,
+    .ssr-next {
+        transition: none;
+    }
+}
+
+
+/* ===== SSR Christmas Magic ===== */
+
+.ssr-art {
+    isolation: isolate;
+}
+
+.ssr-magic {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.ssr-sparkle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    font-size: var(--size);
+    color: #e9c46a;
+    text-shadow:
+        0 0 6px #fff8df,
+        0 0 14px #e9c46a;
+    opacity: 0;
+    animation: ssr-sparkle-rise
+        var(--duration) ease-out
+        var(--delay) forwards;
+}
+
+@keyframes ssr-sparkle-rise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 12px) scale(0.2);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: 0.95;
+        transform:
+            translate(var(--drift), -35px)
+            scale(1.1)
+            rotate(90deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--drift), -110px)
+            scale(0.3)
+            rotate(180deg);
+    }
+}
+
+/* Golden light */
+
+.ssr-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at 50% 58%,
+        #fff8dccc 0%,
+        #f4d98a66 28%,
+        transparent 72%
+    );
+    opacity: 0;
+    z-index: 4;
+}
+
+.ssr-glow.is-shining {
+    animation: ssr-glow-pulse 2.8s ease-out forwards;
+}
+
+@keyframes ssr-glow-pulse {
+    0%   { opacity: 0; }
+    25%  { opacity: 0.9; }
+    60%  { opacity: 0.35; }
+    100% { opacity: 0; }
+}
+
+/* SSR title celebration */
+
+.ssr-rarity.is-celebrating {
+    animation: ssr-rarity-celebrate 2.4s ease-out;
+}
+
+@keyframes ssr-rarity-celebrate {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.16);
+        text-shadow:
+            0 0 12px #fff4c7,
+            0 0 30px #e9c46a;
+    }
+
+    55% {
+        transform: scale(1.04);
+    }
+}
+
+/* Reward reveal */
+
+.ssr-art.is-revealed img.is-active {
+    animation: ssr-reward-appear 1.8s ease-out;
+}
+
+@keyframes ssr-reward-appear {
+    0% {
+        transform: scale(0.94);
+        filter: brightness(1.35);
+    }
+
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ssr-sparkle,
+    .ssr-glow.is-shining,
+    .ssr-rarity.is-celebrating,
+    .ssr-art.is-revealed img.is-active {
+        animation: none;
+    }
+}
+
+
+/* ===== Shopkeepers' Christmas Messages ===== */
+
+.ssr-keepers {
+    display: grid;
+    gap: 12px;
+    margin: 22px 0;
+    text-align: left;
+}
+
+.ssr-keepers[hidden] {
+    display: none;
+}
+
+.ssr-keeper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: ssr-message-appear 0.8s ease forwards;
+}
+
+.ssr-keeper:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+.ssr-keeper:nth-child(3) {
+    animation-delay: 1.6s;
+}
+
+.ssr-keeper img {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.ssr-bubble {
+    flex: 1;
+    padding: 12px 14px;
+    border: 1px solid #dfd0b8;
+    border-radius: 12px;
+    background: #f8efe1;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #78634e;
+}
+
+.ssr-keeper:nth-child(2) .ssr-bubble {
+    background: #edf2e8;
+    border-color: #cbd7c3;
+}
+
+.ssr-bubble strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #934747;
+    font-size: 12px;
+}
+
+.ssr-keeper:nth-child(2) strong {
+    color: #405b49;
+}
+
+@keyframes ssr-message-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .ssr-keeper img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .ssr-bubble {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ssr-keeper {
+        animation: none;
+        opacity: 1;
+    }
+}

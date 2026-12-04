@@ -15,13 +15,81 @@
         document.getElementById("redeem-button");
 
     let selectedDay = null;
+    const ssrReplayButton =
+        document.getElementById("ssr-replay-button");
+
+    let ssrLoading = false;
+
+    const ssrAssetPromises = new Map();
+
+
+    function isSSR(reward) {
+        return reward?.id === "XMAS-2026-1225";
+    }
+
+    function getDisplayReward(reward) {
+
+        if (!isSSR(reward)) {
+            return reward;
+        }
+
+        if (reward.revealed !== true) {
+
+            return {
+                ...reward,
+
+                image: "images/ssr/gift-closed.png",
+
+                icon: "🎁",
+
+                subtitle: "等待你的亲手开启",
+
+                description:
+                    "一份特别的圣诞礼物，正在等待你亲手揭晓。",
+
+                bearMessage:
+                    "这份礼物可是为你特别准备的哦！",
+
+                bennyMessage:
+                    "汪！快来看看礼物盒里藏着什么吧！",
+
+                terms:
+                    "请先打开圣诞礼物，揭晓后即可查看完整兑换说明。"
+            };
+        }
+
+        return {
+            ...reward,
+
+            image: "images/ssr/game-reward.png",
+
+            icon: "🎮",
+
+            subtitle: "圣诞心愿 · 游戏卡带",
+
+            description:
+                "任选一款你喜欢的 Switch 游戏卡带，开启一段全新的故事吧！",
+
+            bearMessage:
+                "今年的圣诞礼物，就由你自己来挑选吧！",
+
+            bennyMessage:
+                "乙女游戏也可以哦！许教授的赞助费仍未到账。",
+
+            terms:
+                "可兑换一款由你自行挑选的 Switch 实体游戏卡带。实际收到礼物后，再标记为已兑换。"
+        };
+    }
+
 
     function isExpired(reward) {
         if (!reward.expiry) return false;
         return ChristmasGifts.today() > reward.expiry;
     }
 
+    
     function getRewardStatus(reward) {
+
         if (reward.redeemable === false) {
             return "permanent";
         }
@@ -33,18 +101,30 @@
         if (isExpired(reward)) {
             return "expired";
         }
+
+        if (isSSR(reward) &&
+            reward.revealed !== true) {
+            return "unrevealed";
+        }
+
         return "available";
     }
 
+
+    
     function getStatusLabel(reward) {
+
         const labels = {
             available: "尚未兑换",
             redeemed: "已兑换 · 永久纪念",
             expired: "已过期 · 珍藏纪念",
-        permanent: "永久珍藏"
+            permanent: "永久珍藏",
+            unrevealed: "尚未揭晓"
         };
+
         return labels[getRewardStatus(reward)];
     }
+
 
 
     function loadCollection() {
@@ -139,7 +219,24 @@
                 ? getStatusLabel(reward)
                 : "敬请期待";
 
-            card.append(date, icon, name, status);
+            
+            card.append(date, icon, name);
+
+            if (reward && isSSR(reward)) {
+
+                const subtitle = document.createElement("div");
+
+                subtitle.className = "card-subtitle";
+
+                subtitle.textContent =
+                    getDisplayReward(reward).subtitle;
+
+                card.appendChild(subtitle);
+            }
+
+
+            card.appendChild(status);
+
 
             if (reward) {
 
@@ -148,7 +245,10 @@
 
                 button.className = "view-ticket";
 
-                button.textContent = "查看兑换券";
+                button.textContent =
+                    isSSR(reward) && reward.revealed !== true
+                        ? "打开圣诞礼物"
+                        : "查看兑换券";
 
                 button.addEventListener(
                     "click",
@@ -162,7 +262,7 @@
                 card.dataset.status = getRewardStatus(reward);
                 renderGiftArt(
                     card.querySelector(".card-icon"),
-                    reward
+                    getDisplayReward(reward)
                 );
             }
 
@@ -193,6 +293,7 @@
     }
 
     
+
     function openTicket(day) {
 
         const collection = loadCollection();
@@ -201,40 +302,42 @@
 
         if (!reward) return;
 
+        const displayReward = getDisplayReward(reward);
+
         selectedDay = day;
 
         setText("ticket-rarity", reward.rarity);
 
         renderGiftArt(
             document.getElementById("ticket-icon"),
-            reward
+            displayReward
         );
 
         setText("ticket-name", reward.name);
 
         setText(
             "ticket-description",
-            reward.description
+            displayReward.description
         );
 
         setText(
             "ticket-subtitle",
-            reward.subtitle || ""
+            displayReward.subtitle || ""
         );
 
         setText(
             "ticket-bear",
-            "🐻 熊熊：" + (reward.bearMessage || "")
+            "🐻 熊熊：" + (displayReward.bearMessage || "")
         );
 
         setText(
             "ticket-benny",
-            "🐕 Benny：" + (reward.bennyMessage || "")
+            "🐕 Benny：" + (displayReward.bennyMessage || "")
         );
 
         setText(
             "ticket-terms",
-            reward.terms || ""
+            displayReward.terms || ""
         );
 
         setText(
@@ -269,14 +372,28 @@
             available: "标记为已兑换",
             redeemed: "已完成兑换",
             expired: "兑换券已过期",
-            permanent: "永久珍藏"
+            permanent: "永久珍藏",
+            unrevealed: "请先揭晓圣诞礼物"
         };
 
         redeemButton.textContent = buttonLabels[status];
 
+        // SSR opening and replay button
+
+        ssrReplayButton.hidden = !isSSR(reward);
+
+        ssrReplayButton.disabled = ssrLoading;
+
+        ssrReplayButton.textContent =
+            reward.revealed === true
+                ? "✦ 重温圣诞惊喜"
+                : "🎁 打开圣诞礼物";
+
         const ticket = document.querySelector(".ticket");
 
         ticket.dataset.status = status;
+
+        ticket.dataset.rarity = reward.rarity;
 
         ticket.classList.toggle(
             "redeemed",
@@ -284,9 +401,136 @@
         );
 
         if (!dialog.open) {
-            dialog.showModal();
+        dialog.showModal();
         }
     }
+
+
+    // ===== SSR Dynamic Asset Loader =====
+
+    function loadSSRAsset(url, type) {
+
+        const key = `${type}:${url}`;
+
+        if (ssrAssetPromises.has(key)) {
+            return ssrAssetPromises.get(key);
+        }
+
+        const promise = new Promise((resolve, reject) => {
+
+            const element = document.createElement(
+                type === "css" ? "link" : "script"
+            );
+
+            if (type === "css") {
+
+                element.rel = "stylesheet";
+                element.href = url;
+
+            } else {
+
+                element.src = url;
+                element.async = true;
+            }
+
+            element.onload = () => resolve();
+
+            element.onerror = () => {
+
+                element.remove();
+
+                reject(
+                    new Error("无法加载：" + url)
+                );
+            };
+
+            document.head.appendChild(element);
+        });
+
+        ssrAssetPromises.set(key, promise);
+
+        promise.catch(() => {
+            ssrAssetPromises.delete(key);
+        });
+
+        return promise;
+    }
+
+    async function loadSSRAnimation() {
+
+        await loadSSRAsset("ssr.css", "css");
+
+        if (typeof window.showSSRReward !== "function") {
+
+            await loadSSRAsset("ssr.js", "js");
+        }
+
+        if (typeof window.showSSRReward !== "function") {
+
+            throw new Error("SSR animation unavailable");
+        }
+
+        return window.showSSRReward;
+    }
+
+
+    // ===== SSR Opening and Replay =====
+
+    ssrReplayButton.addEventListener("click", async () => {
+
+        if (ssrLoading || selectedDay === null) {
+            return;
+        }
+
+        const day = selectedDay;
+
+        const reward = loadCollection()[day];
+
+        if (!reward || !isSSR(reward)) {
+            return;
+        }
+
+        ssrLoading = true;
+
+        ssrReplayButton.disabled = true;
+
+        ssrReplayButton.textContent = "正在准备圣诞礼物……";
+
+        try {
+
+            const handler = await loadSSRAnimation();
+
+            if (selectedDay !== day || !dialog.open) {
+                ssrLoading = false;
+                ssrReplayButton.disabled = false;
+                return;
+            }
+
+            dialog.close();
+
+            await handler(reward, () => {
+
+                ssrLoading = false;
+
+                renderCollection();
+
+                openTicket(day);
+            });
+
+        } catch (error) {
+
+            console.error("SSR replay failed:", error);
+
+            ssrLoading = false;
+
+            alert(
+                "熊熊正在重新准备礼物，请稍后再试。"
+        );
+
+            openTicket(day);
+        }
+
+    });
 
 
     redeemButton.addEventListener("click", () => {

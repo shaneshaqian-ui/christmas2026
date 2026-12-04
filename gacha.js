@@ -290,7 +290,7 @@ function openCapsule() {
 
                 try {
 
-                    handler(reward, finishReward);
+                    await handler(reward, finishReward);
 
                     return;
 

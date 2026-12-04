@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>SSR Development Test</title>
+
+    <link rel="stylesheet" href="ssr.css">
+
+    <script src="ssr.js" defer></script>
+
+    <style>
+        body {
+            background: #f7f0e4;
+            color: #405b49;
+            text-align: center;
+            padding: 60px 20px;
+            font-family: sans-serif;
+        }
+
+        #test-button {
+            padding: 15px 30px;
+            border: 1px solid #b39765;
+            border-radius: 12px;
+            background: #934747;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        #test-result {
+            margin-top: 25px;
+            color: #78634e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SSR 拆礼物测试</h1>
+
+    <p>Christmas 2026 · V0.8.0b</p>
+
+    <button id="test-button">
+        🎁 打开神秘圣诞礼物
+    </button>
+
+    <p id="test-result">等待测试……</p>
+
+    <script>
+        document.getElementById("test-button")
+            .addEventListener("click", function () {
+
+                const reward = {
+                    id: "XMAS-2026-1225",
+                    name: "神秘圣诞礼物",
+                    rarity: "SSR"
+                };
+
+                showSSRReward(reward, function (result) {
+
+                    console.log("SSR result:", result);
+
+                    document.getElementById(
+                        "test-result"
+                    ).textContent = result.revealed
+                        ? "测试成功：已揭晓礼物！"
+                        : "测试成功：中途关闭礼物。";
+                });
+            });
+    </script>
+
+</body>
+</html>

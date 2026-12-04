@@ -12,5 +12,10 @@
     "bennyMessage": "汪！我什么都不知道！",
     "terms": "凭此券免费兑换一份神秘圣诞礼物，具体礼物内容将在兑换时揭晓，限兑换一次。",
     "expiry": "2027-12-25",
-    "redeemable": true
+    "redeemable": true,
+    "animation": {
+    "script": "ssr.js",
+    "stylesheet": "ssr.css",
+    "handler": "showSSRReward"
+    }
 }
