@@ -9,7 +9,7 @@ window.ChristmasGifts = (() => {
     const DAYS = [21, 22, 23, 24, 25, 26, 27];
 
     // LOCAL DEVELOPMENT ONLY
-    const TEST_MODE = true;
+    const TEST_MODE = false;
     const TEST_DATE = "2026-12-21";
     function today() {
 
